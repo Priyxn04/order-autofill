@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Order Autofill — AI Cart Filler",
+  "version": "1.0.0",
+  "description": "Reads an order-list photo and a catalog PDF, matches each item to its product code with AI, and auto-fills a B2B ordering cart.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Order Autofill"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

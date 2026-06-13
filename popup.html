@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Autofill</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Order Autofill</h1>
+    <button id="settingsToggle" class="link-btn" type="button">Settings</button>
+  </header>
+
+  <section id="settings" class="panel hidden">
+    <label for="apiKey">Anthropic API key</label>
+    <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off" />
+    <p class="hint">Stored locally in your browser only. Never committed or transmitted anywhere except the Anthropic API.</p>
+    <button id="saveKey" type="button">Save key</button>
+  </section>
+
+  <section class="panel">
+    <label for="orderPhoto">1. Order list (photo)</label>
+    <input id="orderPhoto" type="file" accept="image/*" />
+
+    <label for="catalogPdf">2. Product catalog (PDF)</label>
+    <input id="catalogPdf" type="file" accept="application/pdf" />
+
+    <button id="matchBtn" type="button" disabled>Match items</button>
+    <p id="status" class="status"></p>
+  </section>
+
+  <section id="results" class="panel hidden">
+    <h2>Matched items</h2>
+    <p class="hint">Review before filling. Pin a row to lock its code for next time.</p>
+    <table id="resultsTable">
+      <thead>
+        <tr><th>Item</th><th>Code</th><th>Qty</th><th>Pin</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button id="fillBtn" type="button">Fill cart on this page</button>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

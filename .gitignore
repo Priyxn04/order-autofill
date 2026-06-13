@@ -1,0 +1,17 @@
+# Never commit catalogs, order photos, or any real data
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.heic
+
+# Secrets / keys
+.env
+.env.*
+*.key
+secrets.*
+
+# OS / editor
+.DS_Store
+node_modules/
+*.log
